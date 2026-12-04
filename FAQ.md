@@ -1,0 +1,35 @@
+### Is PyKyber FIPS 140-3 validated?
+
+No. It implements FIPS 203 and passes the NIST ACVP vectors, but the module is not CMVP validated, so it cannot by itself meet a requirement for a validated module.
+
+### Has it been audited?
+
+Not by an independent party. It is tested against the NIST ACVP, C2SP CCTV and Wycheproof vectors and against other implementations, on every commit. [SECURITY.md](https://github.com/Zikithezikit/pykyber/blob/main/SECURITY.md) lists what was checked, what was fixed and what is still open.
+
+### Is it constant time?
+
+There is no constant-time claim. Secret-dependent branches and divisions were reviewed and removed, and the results are in [SECURITY.md](https://github.com/Zikithezikit/pykyber/blob/main/SECURITY.md). The checks cover the compilers and machines listed there.
+
+### Does it work on Python 3.10 or older?
+
+`pip install pykyber` on Python 3.8, 3.9 and 3.10 installs 2.1.x, which has ML-KEM but not the hybrids. 2.x gets security fixes until 2027-12-04.
+
+### Can ML-KEM talk to Kyber?
+
+No. They derive keys and secrets differently, and a mixed connection fails silently: both sides get 32 bytes, and the bytes differ. See the [migration guide](https://github.com/Zikithezikit/pykyber/blob/main/docs/migration.md).
+
+### Can the hybrid classes talk to a TLS peer?
+
+No. `ML_KEM_768_X25519` has the key and ciphertext sizes of the TLS group `X25519MLKEM768`, but TLS uses the two secrets side by side and X-Wing hashes them into one. The same goes for `ML_KEM_768_P256` and `ML_KEM_1024_P384` and the groups `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`.
+
+### How do I store and load a key?
+
+`keypair.to_dict()` gives the public and secret key as hex. `from_keys(public_key, secret_key)` takes the two as bytes and raises `KeyPairMismatchError` if they do not belong together. For the three hybrid classes the secret key is the 32-byte seed. Store the class name with the key. Details are in the [API reference](https://github.com/Zikithezikit/pykyber/blob/main/docs/api.md).
+
+### Does it run on Android?
+
+Yes, from 3.0: there is a wheel for each Python version from 3.11 to 3.15 on arm64, armv7 and x86_64.
+
+### How do I report a vulnerability?
+
+Privately, as described in [SECURITY.md](https://github.com/Zikithezikit/pykyber/blob/main/SECURITY.md). Please do not open a public issue for it.
