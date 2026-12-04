@@ -1,4 +1,4 @@
-PyKyber is post-quantum key encapsulation for Python: ML-KEM (FIPS 203) and hybrids of ML-KEM with X25519, P-256 or P-384, written in Rust with no Python dependencies.
+PyKyber is post-quantum key encapsulation for Python: ML-KEM (FIPS 203) and hybrids of ML-KEM with X25519, P-256 or P-384, written in Rust with no Python dependencies. From 3.2 it also has the key exchange of the three TLS 1.3 hybrid groups of RFC 10024.
 
 ```bash
 pip install pykyber
@@ -26,6 +26,6 @@ The reference is kept next to the code and versioned with it:
 
 - [API reference](https://github.com/Zikithezikit/pykyber/blob/main/docs/api.md)
 - [Using PyKyber in a company](https://github.com/Zikithezikit/pykyber/blob/main/docs/enterprise.md): licensing, dependencies, supply chain, security status
-- [Migration](https://github.com/Zikithezikit/pykyber/blob/main/docs/migration.md): upgrading to 3.0 and 3.1, and moving from Kyber to ML-KEM
+- [Migration](https://github.com/Zikithezikit/pykyber/blob/main/docs/migration.md): upgrading to 3.0, 3.1 and 3.2, and moving from Kyber to ML-KEM
 - [SECURITY.md](https://github.com/Zikithezikit/pykyber/blob/main/SECURITY.md): how to report a vulnerability, and the log of what was checked
 - [CHANGELOG](https://github.com/Zikithezikit/pykyber/blob/main/CHANGELOG.md)

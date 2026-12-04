@@ -22,6 +22,8 @@ No. They derive keys and secrets differently, and a mixed connection fails silen
 
 No. `ML_KEM_768_X25519` has the key and ciphertext sizes of the TLS group `X25519MLKEM768`, but TLS uses the two secrets side by side and X-Wing hashes them into one. The same goes for `ML_KEM_768_P256` and `ML_KEM_1024_P384` and the groups `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`.
 
+From 3.2 the classes `TLS_X25519_ML_KEM_768`, `TLS_P256_ML_KEM_768` and `TLS_P384_ML_KEM_1024` do the key exchange of those three groups (RFC 10024). They give you the shares and the shared secret; the handshake around them is up to your TLS stack. See [Choosing an algorithm](Choosing-an-algorithm#the-tls-13-groups).
+
 ### How do I store and load a key?
 
 `keypair.to_dict()` gives the public and secret key as hex. `from_keys(public_key, secret_key)` takes the two as bytes and raises `KeyPairMismatchError` if they do not belong together. For the three hybrid classes the secret key is the 32-byte seed. Store the class name with the key. Details are in the [API reference](https://github.com/Zikithezikit/pykyber/blob/main/docs/api.md).
