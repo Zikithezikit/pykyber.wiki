@@ -32,6 +32,10 @@ From 3.2 the classes `TLS_X25519_ML_KEM_768`, `TLS_P256_ML_KEM_768` and `TLS_P38
 
 Yes, from 3.0: there is a wheel for each Python version from 3.11 to 3.15 on arm64, armv7 and x86_64.
 
+### Can I use it from several threads?
+
+Yes. From 3.3 the ML-KEM, hybrid and TLS classes release the GIL while they work, so calls in different threads run in parallel, and a key pair can be shared between threads. Free-threaded Python 3.14 has its own wheels. The deprecated Kyber classes still hold the GIL.
+
 ### How do I report a vulnerability?
 
 Privately, as described in [SECURITY.md](https://github.com/Zikithezikit/pykyber/blob/main/SECURITY.md). Please do not open a public issue for it.

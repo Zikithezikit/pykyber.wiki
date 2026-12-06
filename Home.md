@@ -4,7 +4,7 @@ PyKyber is post-quantum key encapsulation for Python: ML-KEM (FIPS 203) and hybr
 pip install pykyber
 ```
 
-Python 3.11 or newer. Wheels cover Linux, macOS, Windows and Android.
+Python 3.11 or newer. Wheels cover Linux, macOS, Windows and Android, and from 3.3 free-threaded Python 3.14 on Linux, macOS and Windows.
 
 ```python
 import pykyber
@@ -26,6 +26,6 @@ The reference is kept next to the code and versioned with it:
 
 - [API reference](https://github.com/Zikithezikit/pykyber/blob/main/docs/api.md)
 - [Using PyKyber in a company](https://github.com/Zikithezikit/pykyber/blob/main/docs/enterprise.md): licensing, dependencies, supply chain, security status
-- [Migration](https://github.com/Zikithezikit/pykyber/blob/main/docs/migration.md): upgrading to 3.0, 3.1 and 3.2, and moving from Kyber to ML-KEM
+- [Migration](https://github.com/Zikithezikit/pykyber/blob/main/docs/migration.md): upgrading to 3.0, 3.1, 3.2 and 3.3, and moving from Kyber to ML-KEM
 - [SECURITY.md](https://github.com/Zikithezikit/pykyber/blob/main/SECURITY.md): how to report a vulnerability, and the log of what was checked
 - [CHANGELOG](https://github.com/Zikithezikit/pykyber/blob/main/CHANGELOG.md)
