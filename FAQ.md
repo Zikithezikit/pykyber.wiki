@@ -30,13 +30,17 @@ From 3.2 the classes `TLS_X25519_ML_KEM_768`, `TLS_P256_ML_KEM_768` and `TLS_P38
 
 From 3.4 the ML-KEM classes also read and write the standard key files of RFC 9935, the ones OpenSSL 3.5 and the `cryptography` package use. `ML_KEM_768.to_pkcs8(keypair, pem=True)` writes the private key as PKCS#8, in the seed form when the key pair has its seed, and `ML_KEM_768.from_pkcs8(data)` reads PKCS#8 in any of its three forms, so a key from `openssl genpkey -algorithm ML-KEM-768` loads directly. `to_spki` and `from_spki` do the same for public keys. From 3.5 `ML_KEM_768_X25519` has the same four methods, for the X-Wing key files of its draft; like the class, that format may change with the draft. The other two hybrids and the TLS groups have no key format yet.
 
+### How do I encrypt a message to a public key?
+
+From 3.5.1, with HPKE (RFC 9180) in `pykyber.hpke`, over the three ML-KEM classes and the three hybrids. `Suite(pykyber.ML_KEM_768, KDF.HKDF_SHA256, AEAD.AES_128_GCM).seal(public_key, message, info=b"my app")` returns `(enc, ciphertext)`, and `open(enc, keypair, ciphertext, info=b"my app")` on the same suite gives the message back. That is safer than feeding the shared secret into a key derivation and cipher of your own. The KEM identifiers come from draft-ietf-hpke-pq-05, so messages may not open in implementations of the final RFC. Details are in the [API reference](https://github.com/Zikithezikit/pykyber/blob/main/docs/api.md#hpke-pykyberhpke).
+
 ### Does it run on Android?
 
 Yes, from 3.0: there is a wheel for each Python version from 3.11 to 3.15 on arm64, armv7 and x86_64.
 
 ### Can I use it from several threads?
 
-Yes. From 3.3 the ML-KEM, hybrid and TLS classes release the GIL while they work, so calls in different threads run in parallel, and a key pair can be shared between threads. Free-threaded Python 3.14 has its own wheels. The deprecated Kyber classes still hold the GIL.
+Yes. From 3.3 the ML-KEM, hybrid and TLS classes release the GIL while they work, so calls in different threads run in parallel, and a key pair can be shared between threads. Free-threaded Python 3.14 has its own wheels. The deprecated Kyber classes still hold the GIL. An HPKE context from 3.5.1 can be shared as well: a lock keeps its messages in order.
 
 ### How do I report a vulnerability?
 
