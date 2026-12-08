@@ -28,7 +28,7 @@ From 3.2 the classes `TLS_X25519_ML_KEM_768`, `TLS_P256_ML_KEM_768` and `TLS_P38
 
 `keypair.to_dict()` gives the public and secret key as hex. `from_keys(public_key, secret_key)` takes the two as bytes and raises `KeyPairMismatchError` if they do not belong together. For the three hybrid classes the secret key is the 32-byte seed. Store the class name with the key. Details are in the [API reference](https://github.com/Zikithezikit/pykyber/blob/main/docs/api.md).
 
-From 3.4 the ML-KEM classes also read and write the standard key files of RFC 9935, the ones OpenSSL 3.5 and the `cryptography` package use. `ML_KEM_768.to_pkcs8(keypair, pem=True)` writes the private key as PKCS#8, in the seed form when the key pair has its seed, and `ML_KEM_768.from_pkcs8(data)` reads PKCS#8 in any of its three forms, so a key from `openssl genpkey -algorithm ML-KEM-768` loads directly. `to_spki` and `from_spki` do the same for public keys. The hybrids and the TLS groups have no standard key format yet.
+From 3.4 the ML-KEM classes also read and write the standard key files of RFC 9935, the ones OpenSSL 3.5 and the `cryptography` package use. `ML_KEM_768.to_pkcs8(keypair, pem=True)` writes the private key as PKCS#8, in the seed form when the key pair has its seed, and `ML_KEM_768.from_pkcs8(data)` reads PKCS#8 in any of its three forms, so a key from `openssl genpkey -algorithm ML-KEM-768` loads directly. `to_spki` and `from_spki` do the same for public keys. From 3.5 `ML_KEM_768_X25519` has the same four methods, for the X-Wing key files of its draft; like the class, that format may change with the draft. The other two hybrids and the TLS groups have no key format yet.
 
 ### Does it run on Android?
 
