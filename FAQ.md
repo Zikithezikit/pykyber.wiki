@@ -40,7 +40,7 @@ Yes, from 3.0: there is a wheel for each Python version from 3.11 to 3.15 on arm
 
 ### Can I use it from several threads?
 
-Yes. From 3.3 the ML-KEM, hybrid and TLS classes release the GIL while they work, so calls in different threads run in parallel, and a key pair can be shared between threads. Free-threaded Python 3.14 has its own wheels. The deprecated Kyber classes still hold the GIL. An HPKE context from 3.5.1 can be shared as well: a lock keeps its messages in order.
+Yes. From 3.3 the ML-KEM, hybrid and TLS classes release the GIL while they work, so calls in different threads run in parallel, and a key pair can be shared between threads. Free-threaded Python 3.14 has its own wheels. The deprecated Kyber classes still hold the GIL. An HPKE context from 3.5.1 can be shared as well: a lock keeps its messages in order. Processes are different: a process made by `os.fork()` needs a context of its own, and from 3.5.2 `seal` raises an error in a forked copy, because both processes would use the same nonce.
 
 ### How do I report a vulnerability?
 
