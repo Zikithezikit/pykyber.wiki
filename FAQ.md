@@ -36,7 +36,7 @@ From 3.5.1, with HPKE (RFC 9180) in `pykyber.hpke`, over the three ML-KEM classe
 
 ### Does it run on Android?
 
-Yes, from 3.0: there is a wheel for each Python version from 3.11 to 3.15 on arm64, armv7 and x86_64.
+Yes, from 3.0: there is a wheel for each Python version from 3.11 to 3.15 on arm64, armv7 and x86_64. On the 2.x line that is so from 2.1.1, for Python 3.8 to 3.14; the Android wheels of 2.1.0 load with Python 3.9 only.
 
 ### Can I use it from several threads?
 
