@@ -1,31 +1,33 @@
-PyKyber is post-quantum key encapsulation for Python: ML-KEM (FIPS 203) and hybrids of ML-KEM with X25519, P-256 or P-384, written in Rust with no Python dependencies. From 3.2 it also has the key exchange of the three TLS 1.3 hybrid groups of RFC 10024. ML-KEM keys can be saved and loaded as the PKCS#8 and SubjectPublicKeyInfo files of RFC 9935 (from 3.4), and X-Wing keys as the files of its draft (from 3.5). From 3.5.1, `pykyber.hpke` encrypts messages to an ML-KEM or hybrid public key with HPKE (RFC 9180).
+PyKyber lets two programs agree on a secret, and encrypt messages to each other, in a way that quantum computers aren't expected to break. It's ML-KEM (FIPS 203), the NIST standard that came out of Kyber, written in Rust for Python 3.11 and newer.
+
+![Alice makes a key pair and sends the public key, 1184 bytes. Bob makes a secret and a ciphertext, 1088 bytes. Alice opens the ciphertext with her secret key. Both have the same 32 bytes.](https://raw.githubusercontent.com/wiki/Zikithezikit/pykyber/images/exchange.png)
 
 ```bash
 pip install pykyber
 ```
 
-Python 3.11 or newer. Wheels cover Linux, macOS, Windows and Android, and from 3.3 free-threaded Python 3.14 on Linux, macOS and Windows.
-
 ```python
 import pykyber
 
-alice = pykyber.ML_KEM_768()                               # Alice makes a keypair
-bob = pykyber.ML_KEM_768.encapsulate(alice.public_key)     # Bob encapsulates against her public key
-secret = alice.decapsulate(bob.ciphertext)                 # Alice recovers the same 32-byte secret
-assert secret == bob.shared_secret
+alice = pykyber.ML_KEM_768()
+bob = pykyber.ML_KEM_768.encapsulate(alice.public_key)  # Bob only needs her public key
+secret = alice.decapsulate(bob.ciphertext)  # the same 32 bytes as bob.shared_secret
 ```
 
-## On this wiki
+Nothing here proves who Alice is, so Bob has to get her public key from a source he trusts. To encrypt a message right away, use [HPKE](API-reference#hpke).
 
-- [Choosing an algorithm](Choosing-an-algorithm): which class to use, and when a hybrid is worth it
-- [FAQ](FAQ): validation, audits, old Python versions, storing keys
+| Page | What it answers |
+| --- | --- |
+| [How it works](How-it-works) | What the two sides do, step by step, in drawings |
+| [Inside the bytes](Inside-the-bytes) | What is in a key, a ciphertext, a TLS key share, a message and a key file |
+| [Choosing an algorithm](Choosing-an-algorithm) | Which class fits, how big its keys are and how fast it is |
+| [API reference](API-reference) | Every class, method and error, with examples |
+| [FAQ](FAQ) | Short answers on audits, old Python versions, storing keys and threads |
+| [Moving from Kyber](Migration) | How to switch from the `Kyber` classes to ML-KEM |
+| [Upgrading](Upgrading) | What to check for each version |
+| [Performance](Performance) | All the timings, next to two other libraries |
+| [Testing](Testing) | Which official test vectors run |
+| [Security status](Security-status) | What was checked, and what wasn't |
+| [Using PyKyber in a company](Using-PyKyber-in-a-company) | Licenses, dependencies, platforms and releases |
 
-## In the repository
-
-The reference is kept next to the code and versioned with it:
-
-- [API reference](https://github.com/Zikithezikit/pykyber/blob/main/docs/api.md)
-- [Using PyKyber in a company](https://github.com/Zikithezikit/pykyber/blob/main/docs/enterprise.md): licensing, dependencies, supply chain, security status
-- [Migration](https://github.com/Zikithezikit/pykyber/blob/main/docs/migration.md): upgrading to 3.0, 3.1, 3.2, 3.3, 3.4, 3.5, 3.5.1, 3.5.2, 3.5.3 and 3.5.4, and moving from Kyber to ML-KEM
-- [SECURITY.md](https://github.com/Zikithezikit/pykyber/blob/main/SECURITY.md): how to report a vulnerability, and the log of what was checked
-- [CHANGELOG](https://github.com/Zikithezikit/pykyber/blob/main/CHANGELOG.md)
+In the repository there are the [README](https://github.com/Zikithezikit/pykyber#readme), the [changelog](https://github.com/Zikithezikit/pykyber/blob/main/CHANGELOG.md), and [SECURITY.md](https://github.com/Zikithezikit/pykyber/blob/main/SECURITY.md) with the log of every security check and how to report a vulnerability.
